@@ -1,212 +1,251 @@
-!DOCTYPE html
-html lang=en
-head
-meta charset=UTF-8
-meta name=viewport content=width=device-width, initial-scale=1.0
-titleFormula — visual LaTeX buildertitle
-link rel=stylesheet href=httpscdnjs.cloudflare.comajaxlibsKaTeX0.16.9katex.min.css
-script src=httpscdnjs.cloudflare.comajaxlibsKaTeX0.16.9katex.min.jsscript
-script
-   MathJax used ONLY on demand for SVGMathML export — disable auto-typesetting
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula — Visual LaTeX Equation Builder (No Typing Needed)</title>
+<meta name="description" content="Build LaTeX math equations by clicking symbols — no LaTeX syntax to memorize. Live preview, fractions, integrals, matrices, templates like the Taylor series, and SVG / PNG / MathML export. Free, in your browser.">
+<meta name="keywords" content="LaTeX equation editor, LaTeX math editor, visual equation builder, math formula maker, LaTeX generator, MathML, KaTeX, no typing, beginner LaTeX">
+<link rel="canonical" href="https://mikanzirubo.github.io/latex-builder/">
+
+<!-- Open Graph (Facebook, note, LINE, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Formula — Visual LaTeX Equation Builder (No Typing Needed)">
+<meta property="og:description" content="Click symbols to build LaTeX math — no syntax to memorize. Live preview and SVG / PNG / MathML export. Free, in your browser.">
+<meta property="og:url" content="https://mikanzirubo.github.io/latex-builder/">
+<meta property="og:image" content="https://mikanzirubo.github.io/latex-builder/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Formula">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Formula — Visual LaTeX Equation Builder (No Typing Needed)">
+<meta name="twitter:description" content="Click symbols to build LaTeX math — no syntax to memorize. Live preview and SVG / PNG / MathML export.">
+<meta name="twitter:image" content="https://mikanzirubo.github.io/latex-builder/ogp.png">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+  // MathJax used ONLY on demand for SVG/MathML export — disable auto-typesetting
   window.MathJax={
-    tex{packages{'[+]'['ams']}},
-    svg{fontCache'local'},
-    startup{typesetfalse},
-    options{enableMenufalse}
+    tex:{packages:{'[+]':['ams']}},
+    svg:{fontCache:'local'},
+    startup:{typeset:false},
+    options:{enableMenu:false}
   };
-script
-script src=httpscdnjs.cloudflare.comajaxlibsmathjax3.2.2es5tex-mml-svg.js id=MathJax-scriptscript
-style
-  root{
-    --ink#1c2430; --ink-soft#5a6675; --paper#fbfaf7; --panel#ffffff;
-    --line#e3e0d8; --line-strong#c9c5ba;
-    --accent#2f6f5e; --accent-soft#e7f0ec;
-    --slot#eef4f2; --warn#b4541f; --radius10px;
-    --monoSFMono-Regular,ui-monospace,Cascadia Mono,JetBrains Mono,Menlo,Consolas,monospace;
-    --sansInter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-svg.js" id="MathJax-script"></script>
+<style>
+  :root{
+    --ink:#1c2430; --ink-soft:#5a6675; --paper:#fbfaf7; --panel:#ffffff;
+    --line:#e3e0d8; --line-strong:#c9c5ba;
+    --accent:#2f6f5e; --accent-soft:#e7f0ec;
+    --slot:#eef4f2; --warn:#b4541f; --radius:10px;
+    --mono:"SFMono-Regular",ui-monospace,"Cascadia Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   }
-  {box-sizingborder-box;margin0;padding0}
-  body{font-familyvar(--sans);backgroundvar(--paper);colorvar(--ink);line-height1.45;-webkit-font-smoothingantialiased;}
-  header{padding22px 28px 18px;border-bottom1px solid var(--line);displayflex;align-itemsbaseline;gap14px;flex-wrapwrap;}
-  header h1{font-size20px;font-weight700;letter-spacing-.02em;}
-  header .tag{font-size13px;colorvar(--ink-soft);}
-  header .pill{margin-leftauto;font-size12px;colorvar(--accent);backgroundvar(--accent-soft);padding4px 10px;border-radius999px;font-weight600;}
-  main{max-width1080px;margin0 auto;padding26px 24px 60px;displaygrid;gap22px;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;}
+  header{padding:22px 28px 18px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+  header h1{font-size:20px;font-weight:700;letter-spacing:-.02em;}
+  header .tag{font-size:13px;color:var(--ink-soft);}
+  header .pill{margin-left:auto;font-size:12px;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px;font-weight:600;}
+  main{max-width:1080px;margin:0 auto;padding:26px 24px 60px;display:grid;gap:22px;}
 
-  .card{backgroundvar(--panel);border1px solid var(--line);border-radiusvar(--radius);overflowhidden;}
-  .card-head{displayflex;align-itemscenter;justify-contentspace-between;padding10px 16px;border-bottom1px solid var(--line);}
-  .card-head span.lbl{font-size12px;text-transformuppercase;letter-spacing.08em;colorvar(--ink-soft);font-weight600;}
-  .card-head button.act{font-size12px;colorvar(--warn);backgroundnone;bordernone;cursorpointer;font-weight600;}
-  .card-head button.acthover{text-decorationunderline;}
-  .editor-actions{displayflex;gap12px;align-itemscenter;}
-  .card-head button.undo-btn{colorvar(--accent);}
-  .card-head button.undo-btndisabled{colorvar(--line-strong);cursordefault;text-decorationnone;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .card-head{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);}
+  .card-head span.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);font-weight:600;}
+  .card-head button.act{font-size:12px;color:var(--warn);background:none;border:none;cursor:pointer;font-weight:600;}
+  .card-head button.act:hover{text-decoration:underline;}
+  .editor-actions{display:flex;gap:12px;align-items:center;}
+  .card-head button.undo-btn{color:var(--accent);}
+  .card-head button.undo-btn:disabled{color:var(--line-strong);cursor:default;text-decoration:none;}
 
-   the live editable math, rendered by KaTeX 
-  .editor-stage{min-height120px;displayflex;align-itemscenter;justify-contentcenter;padding34px 22px;font-size30px;overflow-xauto;cursordefault;}
-  .editor-stage .empty{font-size15px;colorvar(--ink-soft);font-styleitalic;font-familyvar(--sans);}
-  .editor-stage .katex{line-height1.2;}
-  .editor-stage .katex-display{margin0;}
+  /* the live editable math, rendered by KaTeX */
+  .editor-stage{min-height:120px;display:flex;align-items:center;justify-content:center;padding:34px 22px;font-size:30px;overflow-x:auto;cursor:default;}
+  .editor-stage .empty{font-size:15px;color:var(--ink-soft);font-style:italic;font-family:var(--sans);}
+  .editor-stage .katex{line-height:1.2;}
+  .editor-stage .katex-display{margin:0;}
 
-   slot boxes drawn by KaTeX (boxed) — we restyle the .boxed wrapper via its id prefix 
-  .editor-stage [id^=slot-]{cursorpointer;border-radius5px;transitionbackground .12s,box-shadow .12s;}
-  .editor-stage [id^=slot-]hover{backgroundrgba(47,111,94,.08);}
-  .editor-stage [id^=slot-].sl-active{background#fff;box-shadow0 0 0 2.5px rgba(47,111,94,.30);border-radius5px;}
-   tame KaTeX's boxed default border into a soft placeholder look for EMPTY slots 
-  .editor-stage [id^=slot-].sl-empty .boxed,.editor-stage [id^=slot-].sl-empty .fbox{border-colorvar(--line-strong)!important;backgroundvar(--slot);border-radius5px;border-stylesolid;border-width1px;}
-  .editor-stage [id^=slot-].sl-empty.sl-active .boxed,.editor-stage [id^=slot-].sl-empty.sl-active .fbox{border-colorvar(--accent)!important;background#fff;}
-   filled slots no visible border, just the math 
-  .editor-stage [id^=slot-].sl-filled .boxed,.editor-stage [id^=slot-].sl-filled .fbox{border-colortransparent!important;padding0!important;}
-   blinking caret marking where typed input will land in the active box 
-  .editor-stage .caret-mark{colorvar(--accent);animationblink 1.1s step-start infinite;}
-  @keyframes blink{50%{opacity0;}}
+  /* slot boxes drawn by KaTeX (\boxed) — we restyle the .boxed wrapper via its id prefix */
+  .editor-stage [id^="slot-"]{cursor:pointer;border-radius:5px;transition:background .12s,box-shadow .12s;}
+  .editor-stage [id^="slot-"]:hover{background:rgba(47,111,94,.08);}
+  .editor-stage [id^="slot-"].sl-active{background:#fff;box-shadow:0 0 0 2.5px rgba(47,111,94,.30);border-radius:5px;}
+  /* tame KaTeX's \boxed default border into a soft placeholder look for EMPTY slots */
+  .editor-stage [id^="slot-"].sl-empty .boxed,.editor-stage [id^="slot-"].sl-empty .fbox{border-color:var(--line-strong)!important;background:var(--slot);border-radius:5px;border-style:solid;border-width:1px;}
+  .editor-stage [id^="slot-"].sl-empty.sl-active .boxed,.editor-stage [id^="slot-"].sl-empty.sl-active .fbox{border-color:var(--accent)!important;background:#fff;}
+  /* filled slots: no visible border, just the math */
+  .editor-stage [id^="slot-"].sl-filled .boxed,.editor-stage [id^="slot-"].sl-filled .fbox{border-color:transparent!important;padding:0!important;}
+  /* blinking caret marking where typed input will land in the active box */
+  .editor-stage .caret-mark{color:var(--accent);animation:blink 1.1s step-start infinite;}
+  @keyframes blink{50%{opacity:0;}}
 
-  .preview-stage{min-height96px;displayflex;align-itemscenter;justify-contentcenter;padding26px 20px;font-size28px;overflow-xauto;}
-  .preview-stage .empty{font-size15px;colorvar(--ink-soft);font-styleitalic;}
-  .preview-stage .katex-display{margin0;}
+  .preview-stage{min-height:96px;display:flex;align-items:center;justify-content:center;padding:26px 20px;font-size:28px;overflow-x:auto;}
+  .preview-stage .empty{font-size:15px;color:var(--ink-soft);font-style:italic;}
+  .preview-stage .katex-display{margin:0;}
 
-  .palette{backgroundvar(--panel);border1px solid var(--line);border-radiusvar(--radius);padding6px 6px 14px;}
-  .target-note{padding10px 14px;margin6px 6px 10px;border-radius8px;font-size13px;backgroundvar(--accent-soft);colorvar(--accent);font-weight500;}
-  .target-note b{font-weight700;}
-  .tmpl-bar{displayflex;gap7px;flex-wrapwrap;padding4px 8px 12px;border-bottom1px solid var(--line);margin-bottom6px;}
-  .tmpl-chip{font-size12px;font-weight600;colorvar(--ink);backgroundvar(--paper);border1px solid var(--line);border-radius999px;padding6px 13px;cursorpointer;transition.12s;}
-  .tmpl-chiphover{border-colorvar(--accent);backgroundvar(--accent-soft);colorvar(--accent);}
-  .tmpl-label{font-size11px;text-transformuppercase;letter-spacing.07em;colorvar(--ink-soft);font-weight700;width100%;padding2px 2px 4px;}
-  .tabs{displayflex;gap2px;flex-wrapwrap;padding0 8px;border-bottom1px solid var(--line);}
-  .tab{padding8px 12px;font-size13px;font-weight600;colorvar(--ink-soft);backgroundnone;bordernone;border-bottom2px solid transparent;cursorpointer;white-spacenowrap;}
-  .tabhover{colorvar(--ink);}
-  .tab.active{colorvar(--accent);border-bottom-colorvar(--accent);}
-  .cat-desc{font-size12px;colorvar(--ink-soft);padding10px 12px 2px;}
-  .keys{displaygrid;grid-template-columnsrepeat(auto-fill,minmax(56px,1fr));gap7px;padding8px 10px 2px;}
-  .key{positionrelative;height48px;displayflex;align-itemscenter;justify-contentcenter;backgroundvar(--paper);border1px solid var(--line);border-radius8px;font-size18px;cursorpointer;transition.1s;colorvar(--ink);}
-  .keyhover{border-colorvar(--accent);backgroundvar(--accent-soft);colorvar(--accent);transformtranslateY(-1px);}
-  .keyactive{transformtranslateY(0);}
-  .key .lbl{positionabsolute;bottom3px;font-size8px;colorvar(--ink-soft);font-weight600;}
-  .key.struct{font-familyvar(--mono);font-size13px;font-weight600;}
-  .numpad .key{font-familyvar(--mono);font-weight600;font-size17px;}
+  .palette{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:6px 6px 14px;}
+  .target-note{padding:10px 14px;margin:6px 6px 10px;border-radius:8px;font-size:13px;background:var(--accent-soft);color:var(--accent);font-weight:500;}
+  .target-note b{font-weight:700;}
+  .tmpl-bar{display:flex;gap:7px;flex-wrap:wrap;padding:4px 8px 12px;border-bottom:1px solid var(--line);margin-bottom:6px;}
+  .tmpl-chip{font-size:12px;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:.12s;}
+  .tmpl-chip:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);}
+  .tmpl-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft);font-weight:700;width:100%;padding:2px 2px 4px;}
+  .tabs{display:flex;gap:2px;flex-wrap:wrap;padding:0 8px;border-bottom:1px solid var(--line);}
+  .tab{padding:8px 12px;font-size:13px;font-weight:600;color:var(--ink-soft);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;}
+  .tab:hover{color:var(--ink);}
+  .tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+  .cat-desc{font-size:12px;color:var(--ink-soft);padding:10px 12px 2px;}
+  .keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:7px;padding:8px 10px 2px;}
+  .key{position:relative;height:48px;display:flex;align-items:center;justify-content:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;font-size:18px;cursor:pointer;transition:.1s;color:var(--ink);}
+  .key:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);transform:translateY(-1px);}
+  .key:active{transform:translateY(0);}
+  .key .lbl{position:absolute;bottom:3px;font-size:8px;color:var(--ink-soft);font-weight:600;}
+  .key.struct{font-family:var(--mono);font-size:13px;font-weight:600;}
+  .numpad .key{font-family:var(--mono);font-weight:600;font-size:17px;}
 
-  .copy-btn{font-size12px;font-weight600;color#fff;backgroundvar(--accent);bordernone;padding6px 14px;border-radius7px;cursorpointer;transition.12s;}
-  .copy-btnhover{background#27604f;}
-  .copy-btn.done{backgroundvar(--ink-soft);}
-  .code{font-familyvar(--mono);font-size13px;padding16px;colorvar(--ink);white-spacepre-wrap;word-breakbreak-all;background#fcfcfb;}
-  .export-actions{displayflex;gap6px;flex-wrapwrap;}
-  .exp-btn{font-size12px;font-weight600;colorvar(--accent);backgroundvar(--accent-soft);border1px solid transparent;padding6px 13px;border-radius7px;cursorpointer;transition.12s;}
-  .exp-btnhover{background#d8e8e2;}
-  .exp-btndisabled{opacity.5;cursordefault;}
-  .exp-btn.save{color#fff;backgroundvar(--accent);}
-  .exp-btn.savehover{background#27604f;}
-  .export-body{padding14px 16px;}
-  .exp-note{font-size12px;colorvar(--ink-soft);}
-  .history{displayflex;gap10px;padding14px 16px;overflow-xauto;}
-  .hist-item{flex0 0 auto;min-width90px;max-width200px;border1px solid var(--line);border-radius8px;padding10px;backgroundvar(--paper);cursorpointer;transition.12s;positionrelative;}
-  .hist-itemhover{border-colorvar(--accent);backgroundvar(--accent-soft);}
-  .hist-math{displayflex;align-itemscenter;justify-contentcenter;min-height36px;font-size18px;overflowhidden;}
-  .hist-del{positionabsolute;top3px;right5px;font-size11px;colorvar(--line-strong);cursorpointer;}
-  .hist-delhover{colorvar(--warn);}
-  .hint{font-size12px;colorvar(--ink-soft);padding0 4px;}
-  @media(max-width560px){.editor-stage{font-size24px}.preview-stage{font-size22px}}
-style
-head
-body
-header
-  h1Formulah1
-  span class=tagTap a box, then pick a symbol &mdash; rendered live, no LaTeX typing neededspan
-  span class=pillv0.5span
-header
+  .copy-btn{font-size:12px;font-weight:600;color:#fff;background:var(--accent);border:none;padding:6px 14px;border-radius:7px;cursor:pointer;transition:.12s;}
+  .copy-btn:hover{background:#27604f;}
+  .copy-btn.done{background:var(--ink-soft);}
+  .code{font-family:var(--mono);font-size:13px;padding:16px;color:var(--ink);white-space:pre-wrap;word-break:break-all;background:#fcfcfb;}
+  .export-actions{display:flex;gap:6px;flex-wrap:wrap;}
+  .exp-btn{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid transparent;padding:6px 13px;border-radius:7px;cursor:pointer;transition:.12s;}
+  .exp-btn:hover{background:#d8e8e2;}
+  .exp-btn:disabled{opacity:.5;cursor:default;}
+  .exp-btn.save{color:#fff;background:var(--accent);}
+  .exp-btn.save:hover{background:#27604f;}
+  .export-body{padding:14px 16px;}
+  .exp-note{font-size:12px;color:var(--ink-soft);}
+  .history{display:flex;gap:10px;padding:14px 16px;overflow-x:auto;}
+  .hist-item{flex:0 0 auto;min-width:90px;max-width:200px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--paper);cursor:pointer;transition:.12s;position:relative;}
+  .hist-item:hover{border-color:var(--accent);background:var(--accent-soft);}
+  .hist-math{display:flex;align-items:center;justify-content:center;min-height:36px;font-size:18px;overflow:hidden;}
+  .hist-del{position:absolute;top:3px;right:5px;font-size:11px;color:var(--line-strong);cursor:pointer;}
+  .hist-del:hover{color:var(--warn);}
+  .hint{font-size:12px;color:var(--ink-soft);padding:0 4px;}
+  .about{margin-top:10px;padding:24px 20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);}
+  .about h2{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:12px;letter-spacing:-.01em;}
+  .about p{font-size:14px;color:var(--ink-soft);line-height:1.65;margin-bottom:12px;}
+  .about p:last-child{margin-bottom:0;}
+  .about code{font-family:var(--mono);font-size:12.5px;background:var(--slot);padding:1px 5px;border-radius:4px;color:var(--accent);}
+  .about strong{color:var(--ink);font-weight:600;}
+  .site-footer{max-width:1080px;margin:0 auto;padding:24px;text-align:center;}
+  .site-footer p{font-size:12px;color:var(--ink-soft);}
+  @media(max-width:560px){.editor-stage{font-size:24px}.preview-stage{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Formula</h1>
+  <span class="tag">Tap a box, then pick a symbol &mdash; rendered live, no LaTeX typing needed</span>
+  <span class="pill">v0.6</span>
+</header>
 
-main
-  section class=card
-    div class=card-head
-      span class=lblFormula &mdash; tap a box, then pick a symbol belowspan
-      div class=editor-actions
-        button class=act undo-btn id=undoBtn title=Undo (Ctrl+Z)&#8630; Undobutton
-        button class=act undo-btn id=redoBtn title=Redo (Ctrl+Y)Redo &#8631;button
-        button class=act id=clearBtnClear allbutton
-      div
-    div
-    div class=editor-stage id=editorspan class=emptyTap below to start your formulaspandiv
-  section
+<main>
+  <section class="card">
+    <div class="card-head">
+      <span class="lbl">Formula &mdash; tap a box, then pick a symbol below</span>
+      <div class="editor-actions">
+        <button class="act undo-btn" id="undoBtn" title="Undo (Ctrl+Z)">&#8630; Undo</button>
+        <button class="act undo-btn" id="redoBtn" title="Redo (Ctrl+Y)">Redo &#8631;</button>
+        <button class="act" id="clearBtn">Clear all</button>
+      </div>
+    </div>
+    <div class="editor-stage" id="editor"><span class="empty">Tap below to start your formula</span></div>
+  </section>
 
-  section class=palette
-    div class=target-note id=targetNoteNow filling bthe whole formulabdiv
-    div class=tmpl-bar id=tmplBardiv
-    div class=tabs id=tabsdiv
-    div class=cat-desc id=catDescdiv
-    div class=keys id=keysdiv
-  section
+  <section class="palette">
+    <div class="target-note" id="targetNote">Now filling: <b>the whole formula</b></div>
+    <div class="tmpl-bar" id="tmplBar"></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="cat-desc" id="catDesc"></div>
+    <div class="keys" id="keys"></div>
+  </section>
 
-  section class=card
-    div class=card-headspan class=lblClean previewspandiv
-    div class=preview-stage id=stagespan class=emptyYour formula appears herespandiv
-  section
+  <section class="card">
+    <div class="card-head"><span class="lbl">Clean preview</span></div>
+    <div class="preview-stage" id="stage"><span class="empty">Your formula appears here</span></div>
+  </section>
 
-  section class=card
-    div class=card-head
-      span class=lblExportspan
-      div class=export-actions
-        button class=exp-btn id=svgBtnSVGbutton
-        button class=exp-btn id=pngBtnPNGbutton
-        button class=exp-btn id=mmlBtnMathMLbutton
-        button class=exp-btn save id=saveBtn&#9733; Savebutton
-      div
-    div
-    div class=export-body
-      p class=exp-noteSVG = sharp at any size (best for papers) &middot; PNG = quick image &middot; MathML = paste into Word's equation editor.p
-    div
-  section
+  <section class="card">
+    <div class="card-head">
+      <span class="lbl">Export</span>
+      <div class="export-actions">
+        <button class="exp-btn" id="svgBtn">SVG</button>
+        <button class="exp-btn" id="pngBtn">PNG</button>
+        <button class="exp-btn" id="mmlBtn">MathML</button>
+        <button class="exp-btn save" id="saveBtn">&#9733; Save</button>
+      </div>
+    </div>
+    <div class="export-body">
+      <p class="exp-note">SVG = sharp at any size (best for papers) &middot; PNG = quick image &middot; MathML = paste into Word's equation editor.</p>
+    </div>
+  </section>
 
-  section class=card id=historyCard style=displaynone;
-    div class=card-head
-      span class=lblSaved formulas (this session)span
-      button class=act id=clearHistBtnClear savedbutton
-    div
-    div class=history id=historydiv
-  section
+  <section class="card" id="historyCard" style="display:none;">
+    <div class="card-head">
+      <span class="lbl">Saved formulas (this session)</span>
+      <button class="act" id="clearHistBtn">Clear saved</button>
+    </div>
+    <div class="history" id="history"></div>
+  </section>
 
-  section class=card
-    div class=card-head
-      span class=lblLaTeX codespan
-      button class=copy-btn id=copyBtnCopybutton
-    div
-    div class=code id=code&mdash;div
-  section
-  p class=hintKeyboard type 0-9, letters, and + - = ( ) into the highlighted box &middot; Backspace deletes &middot; b&larr; &rarr; or Tab move between boxesb (handy for stepping out of a root or fraction) &middot; the blinking line shows where typing lands.p
-main
+  <section class="card">
+    <div class="card-head">
+      <span class="lbl">LaTeX code</span>
+      <button class="copy-btn" id="copyBtn">Copy</button>
+    </div>
+    <div class="code" id="code">&mdash;</div>
+  </section>
+  <p class="hint">Keyboard: type 0-9, letters, and + - = ( ) into the highlighted box &middot; Backspace deletes &middot; <b>&larr; &rarr; or Tab move between boxes</b> (handy for stepping out of a root or fraction) &middot; the blinking line shows where typing lands.</p>
 
-script
- ============================================================
+  <section class="about">
+    <h2>A LaTeX equation editor for people who don't know LaTeX</h2>
+    <p>Formula is a free, browser-based <strong>visual LaTeX equation builder</strong>. Instead of memorizing commands like <code>\frac</code>, <code>\sqrt</code> or <code>\int</code>, you build math by tapping symbol boxes and filling in the blanks. The equation is rendered live as you go, so what you see is exactly what you get &mdash; no guessing.</p>
+    <p>It's made for students, teachers and researchers who need clean math but find raw LaTeX syntax slow or unfamiliar. You can build fractions, exponents and subscripts, square and nth roots, sums and integrals with bounds, matrices, and Greek letters, then nest them to any depth. One-tap <strong>templates</strong> cover common results like the quadratic formula, the Taylor and Maclaurin series, Euler's formula, the Gaussian integral and more &mdash; load one, then edit any box.</p>
+    <p>When you're done, copy the <strong>LaTeX code</strong>, or export your equation as a sharp <strong>SVG</strong> (ideal for papers), a <strong>PNG</strong> image (for slides and documents), or <strong>MathML</strong> to paste straight into Microsoft Word's equation editor. Everything runs in your browser &mdash; nothing to install, and it's completely free.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Formula &mdash; visual LaTeX equation builder &middot; build math by clicking, export to SVG / PNG / MathML &middot; free online tool</p>
+</footer>
+
+<script>
+/* ============================================================
    MODEL  (unchanged from v0.4)
-============================================================ 
+============================================================ */
 var formula=[]; var cursor=formula; var uid=0;
 var mk={
-  litfunction(v){return {iduid++,t'lit',vv};},
-  fracfunction(){return {iduid++,t'frac',num[],den[]};},
-  powfunction(){return {iduid++,t'pow',base[],exp[]};},
-  subfunction(){return {iduid++,t'sub',base[],sub[]};},
-  subsupfunction(){return {iduid++,t'subsup',base[],sub[],exp[]};},
-  rootfunction(){return {iduid++,t'root',rad[]};},
-  nrootfunction(){return {iduid++,t'nroot',idx[],rad[]};},
-  bigopfunction(op){return {iduid++,t'bigop',opop,lo[],hi[]};},
-  fnfunction(name){return {iduid++,t'fn',namename,arg[]};},
-  accfunction(cmd){return {iduid++,t'acc',cmdcmd,base[]};},
-  matfunction(r,c,left,right){var rows=[];for(var i=0;ir;i++){var row=[];for(var j=0;jc;j++)row.push([]);rows.push(row);}return {iduid++,t'mat',rowsrows,leftleft,rightright};}
+  lit:function(v){return {id:uid++,t:'lit',v:v};},
+  frac:function(){return {id:uid++,t:'frac',num:[],den:[]};},
+  pow:function(){return {id:uid++,t:'pow',base:[],exp:[]};},
+  sub:function(){return {id:uid++,t:'sub',base:[],sub:[]};},
+  subsup:function(){return {id:uid++,t:'subsup',base:[],sub:[],exp:[]};},
+  root:function(){return {id:uid++,t:'root',rad:[]};},
+  nroot:function(){return {id:uid++,t:'nroot',idx:[],rad:[]};},
+  bigop:function(op){return {id:uid++,t:'bigop',op:op,lo:[],hi:[]};},
+  fn:function(name){return {id:uid++,t:'fn',name:name,arg:[]};},
+  acc:function(cmd){return {id:uid++,t:'acc',cmd:cmd,base:[]};},
+  mat:function(r,c,left,right){var rows=[];for(var i=0;i<r;i++){var row=[];for(var j=0;j<c;j++)row.push([]);rows.push(row);}return {id:uid++,t:'mat',rows:rows,left:left,right:right};}
 };
 var CHILD_KEYS=['num','den','base','exp','sub','lo','hi','idx','rad','arg'];
 
- ============================================================
-   UNDO  REDO
+/* ============================================================
+   UNDO / REDO
    Snapshot the formula tree as JSON before each mutating action.
    Cursor is tracked by a path (indices) so it can be restored.
-============================================================ 
+============================================================ */
 var undoStack=[]; var redoStack=[]; var UNDO_MAX=100;
 function cursorPath(){
-   find the path of index-steps from formula root to the cursor list
+  // find the path of index-steps from formula root to the cursor list
   var path=null;
   (function walk(list,acc){
     if(list===cursor){path=acc.slice();return true;}
-    for(var i=0;ilist.length;i++){var n=list[i];
-      if(n.t==='mat'){for(var r=0;rn.rows.length;r++)for(var c=0;cn.rows[r].length;c++){if(walk(n.rows[r][c],acc.concat(['mat',i,r,c])))return true;}continue;}
-      for(var k=0;kCHILD_KEYS.length;k++){var key=CHILD_KEYS[k];if(n[key]&&n[key].push){if(walk(n[key],acc.concat([key,i])))return true;}}
+    for(var i=0;i<list.length;i++){var n=list[i];
+      if(n.t==='mat'){for(var r=0;r<n.rows.length;r++)for(var c=0;c<n.rows[r].length;c++){if(walk(n.rows[r][c],acc.concat(['mat',i,r,c])))return true;}continue;}
+      for(var k=0;k<CHILD_KEYS.length;k++){var key=CHILD_KEYS[k];if(n[key]&&n[key].push){if(walk(n[key],acc.concat([key,i])))return true;}}
     }
     return false;
   })(formula,[]);
@@ -215,7 +254,7 @@ function cursorPath(){
 function resolvePath(path){
   if(!path)return formula;
   var list=formula;
-  for(var p=0;ppath.length;){
+  for(var p=0;p<path.length;){
     var step=path[p];
     if(step==='mat'){var idx=path[p+1],r=path[p+2],c=path[p+3];list=list[idx].rows[r][c];p+=4;}
     else{var key=step,i=path[p+1];list=list[i][key];p+=2;}
@@ -224,12 +263,12 @@ function resolvePath(path){
 }
 function snapshot(){
   undoStack.push(JSON.stringify(formula));
-  if(undoStack.lengthUNDO_MAX)undoStack.shift();
+  if(undoStack.length>UNDO_MAX)undoStack.shift();
   redoStack=[];
 }
 function restore(json,path){
   formula=JSON.parse(json);
-  cursor=resolvePath(path)formula;
+  cursor=resolvePath(path)||formula;
   draw();
 }
 function undo(){
@@ -249,180 +288,180 @@ function redo(){
   draw();
 }
 
- ============================================================
+/* ============================================================
    SLOT REGISTRY
    Each editable child-list gets a stable string id so KaTeX can
    tag it and we can wire clicks back to the list object.
-============================================================ 
-var slotSeq=0; var slotMap={};    id - list
+============================================================ */
+var slotSeq=0; var slotMap={};   // id -> list
 function freshSlots(){slotSeq=0;slotMap={};}
 function slotId(list){var id='slot-'+(slotSeq++);slotMap[id]=list;return id;}
 
- ============================================================
+/* ============================================================
    PALETTE
-============================================================ 
+============================================================ */
 var CATS=[
-  {nameNumbers,clsnumpad,descDigits, decimal point, arithmetic and brackets.,
-   items[['7'],['8'],['9'],['+'],['4'],['5'],['6'],['-'],['1'],['2'],['3'],['='],['0'],['.'],[','],
-     ['('],[')'],['['],[']'],['{','{'],['}','}'],['']]},
-  {nameStructures,clsstructs,descFractions, powers, roots, subscripts. These create empty boxes you fill in.,
-   items[
-     ['Sfrac','ab','fraction'],['Spow','xu00B2','power'],['Ssub','xu2099','subscript'],
-     ['Ssubsup','xu207Fu2098','sub+sup'],['Sroot','u221A','sqrt'],['Snroot','u207Fu221A','nth root'],
+  {name:"Numbers",cls:"numpad",desc:"Digits, decimal point, arithmetic and brackets.",
+   items:[['7'],['8'],['9'],['+'],['4'],['5'],['6'],['-'],['1'],['2'],['3'],['='],['0'],['.'],[','],
+     ['('],[')'],['['],[']'],['\\{','{'],['\\}','}'],['|']]},
+  {name:"Structures",cls:"structs",desc:"Fractions, powers, roots, subscripts. These create empty boxes you fill in.",
+   items:[
+     ['S:frac','a/b','fraction'],['S:pow','x\u00B2','power'],['S:sub','x\u2099','subscript'],
+     ['S:subsup','x\u207F\u2098','sub+sup'],['S:root','\u221A','sqrt'],['S:nroot','\u207F\u221A','nth root'],
    ]},
-  {nameGreek,cls,descLower- and uppercase Greek letters.,
-   items[
-     ['alpha','u03B1'],['beta','u03B2'],['gamma','u03B3'],['delta','u03B4'],['epsilon','u03B5'],['zeta','u03B6'],
-     ['eta','u03B7'],['theta','u03B8'],['iota','u03B9'],['kappa','u03BA'],['lambda','u03BB'],['mu','u03BC'],
-     ['nu','u03BD'],['xi','u03BE'],['pi','u03C0'],['rho','u03C1'],['sigma','u03C3'],['tau','u03C4'],
-     ['upsilon','u03C5'],['phi','u03C6'],['chi','u03C7'],['psi','u03C8'],['omega','u03C9'],['varepsilon','u03F5'],
-     ['vartheta','u03D1'],['varphi','u03D5'],
-     ['Gamma','u0393'],['Delta','u0394'],['Theta','u0398'],['Lambda','u039B'],['Xi','u039E'],['Pi','u03A0'],
-     ['Sigma','u03A3'],['Phi','u03A6'],['Psi','u03A8'],['Omega','u03A9'],
+  {name:"Greek",cls:"",desc:"Lower- and uppercase Greek letters.",
+   items:[
+     ['\\alpha','\u03B1'],['\\beta','\u03B2'],['\\gamma','\u03B3'],['\\delta','\u03B4'],['\\epsilon','\u03B5'],['\\zeta','\u03B6'],
+     ['\\eta','\u03B7'],['\\theta','\u03B8'],['\\iota','\u03B9'],['\\kappa','\u03BA'],['\\lambda','\u03BB'],['\\mu','\u03BC'],
+     ['\\nu','\u03BD'],['\\xi','\u03BE'],['\\pi','\u03C0'],['\\rho','\u03C1'],['\\sigma','\u03C3'],['\\tau','\u03C4'],
+     ['\\upsilon','\u03C5'],['\\phi','\u03C6'],['\\chi','\u03C7'],['\\psi','\u03C8'],['\\omega','\u03C9'],['\\varepsilon','\u03F5'],
+     ['\\vartheta','\u03D1'],['\\varphi','\u03D5'],
+     ['\\Gamma','\u0393'],['\\Delta','\u0394'],['\\Theta','\u0398'],['\\Lambda','\u039B'],['\\Xi','\u039E'],['\\Pi','\u03A0'],
+     ['\\Sigma','\u03A3'],['\\Phi','\u03A6'],['\\Psi','\u03A8'],['\\Omega','\u03A9'],
    ]},
-  {nameOperators,cls,descArithmetic and algebraic operators.,
-   items[
-     ['+','+'],['-','u2212'],['times','u00D7'],['div','u00F7'],['cdot','u00B7'],['ast','u2217'],
-     ['pm','u00B1'],['mp','u2213'],['bmod','mod'],['binom{}{}','(u207Fu2096)','binom'],
-     ['oplus','u2295'],['ominus','u2296'],['otimes','u2297'],['odot','u2299'],['circ','u2218'],['star','u22C6'],['bullet','u2022'],
-     ['sqcup','u2294'],['sqcap','u2293'],['wedge','u2227'],['vee','u2228'],['triangleleft','u22B2'],
+  {name:"Operators",cls:"",desc:"Arithmetic and algebraic operators.",
+   items:[
+     ['+','+'],['-','\u2212'],['\\times','\u00D7'],['\\div','\u00F7'],['\\cdot','\u00B7'],['\\ast','\u2217'],
+     ['\\pm','\u00B1'],['\\mp','\u2213'],['\\bmod','mod'],['\\binom{}{}','(\u207F\u2096)','binom'],
+     ['\\oplus','\u2295'],['\\ominus','\u2296'],['\\otimes','\u2297'],['\\odot','\u2299'],['\\circ','\u2218'],['\\star','\u22C6'],['\\bullet','\u2022'],
+     ['\\sqcup','\u2294'],['\\sqcap','\u2293'],['\\wedge','\u2227'],['\\vee','\u2228'],['\\triangleleft','\u22B2'],
    ]},
-  {nameRelations,cls,descEquality, inequality and comparison.,
-   items[
-     ['=','='],['neq','u2260'],['approx','u2248'],['equiv','u2261'],['sim','u223C'],['cong','u2245'],
-     ['',''],['',''],['leq','u2264'],['geq','u2265'],['ll','u226A'],['gg','u226B'],
-     ['propto','u221D'],['doteq','u2250'],['simeq','u2243'],['asymp','u224D'],['approxeq','u224A'],
-     ['prec','u227A'],['succ','u227B'],['preceq','u2AAF'],['succeq','u2AB0'],['parallel','u2225'],['perp','u22A5'],['mid','u2223'],
+  {name:"Relations",cls:"",desc:"Equality, inequality and comparison.",
+   items:[
+     ['=','='],['\\neq','\u2260'],['\\approx','\u2248'],['\\equiv','\u2261'],['\\sim','\u223C'],['\\cong','\u2245'],
+     ['<','<'],['>','>'],['\\leq','\u2264'],['\\geq','\u2265'],['\\ll','\u226A'],['\\gg','\u226B'],
+     ['\\propto','\u221D'],['\\doteq','\u2250'],['\\simeq','\u2243'],['\\asymp','\u224D'],['\\approxeq','\u224A'],
+     ['\\prec','\u227A'],['\\succ','\u227B'],['\\preceq','\u2AAF'],['\\succeq','\u2AB0'],['\\parallel','\u2225'],['\\perp','\u22A5'],['\\mid','\u2223'],
    ]},
-  {nameBig ops,cls,descSums, integrals, products and limits u2014 each gets upperlower bound boxes.,
-   items[
-     ['Sbigopsum','u2211','sum'],['Sbigopprod','u220F','product'],['Sbigopint','u222B','integral'],
-     ['Sbigopoint','u222E','contour'],['Sbigopiint','u222C','double'],['Sbigopiiint','u222D','triple'],
-     ['Sbigopbigcup','u22C3','union'],['Sbigopbigcap','u22C2','intersect'],['Sbigoplim','lim','limit'],
+  {name:"Big ops",cls:"",desc:"Sums, integrals, products and limits \u2014 each gets upper/lower bound boxes.",
+   items:[
+     ['S:bigop:\\sum','\u2211','sum'],['S:bigop:\\prod','\u220F','product'],['S:bigop:\\int','\u222B','integral'],
+     ['S:bigop:\\oint','\u222E','contour'],['S:bigop:\\iint','\u222C','double'],['S:bigop:\\iiint','\u222D','triple'],
+     ['S:bigop:\\bigcup','\u22C3','union'],['S:bigop:\\bigcap','\u22C2','intersect'],['S:bigop:\\lim','lim','limit'],
    ]},
-  {nameFunctions,cls,descNamed functions u2014 inserts the name with an argument box.,
-   items[
-     ['Sfnsin','sin'],['Sfncos','cos'],['Sfntan','tan'],['Sfncsc','csc'],['Sfnsec','sec'],['Sfncot','cot'],
-     ['Sfnarcsin','asin'],['Sfnarccos','acos'],['Sfnarctan','atan'],
-     ['Sfnsinh','sinh'],['Sfncosh','cosh'],['Sfntanh','tanh'],
-     ['Sfnlog','log'],['Sfnln','ln'],['Sfnexp','exp'],['Sfndet','det'],['Sfnmax','max'],['Sfnmin','min'],
+  {name:"Functions",cls:"",desc:"Named functions \u2014 inserts the name with an argument box.",
+   items:[
+     ['S:fn:sin','sin'],['S:fn:cos','cos'],['S:fn:tan','tan'],['S:fn:csc','csc'],['S:fn:sec','sec'],['S:fn:cot','cot'],
+     ['S:fn:arcsin','asin'],['S:fn:arccos','acos'],['S:fn:arctan','atan'],
+     ['S:fn:sinh','sinh'],['S:fn:cosh','cosh'],['S:fn:tanh','tanh'],
+     ['S:fn:log','log'],['S:fn:ln','ln'],['S:fn:exp','exp'],['S:fn:det','det'],['S:fn:max','max'],['S:fn:min','min'],
    ]},
-  {nameCalculus,cls,descDifferentials, operators and accents (accents wrap the next box).,
-   items[
-     ['partial','u2202'],['nabla','u2207'],['infty','u221E'],['d','d'],[prime,u2032],['hbar','u210F'],['ell','u2113'],
-     ['Saccdot','u1E8B','dot'],['Saccddot','u1E8D','ddot'],['Saccbar','xu0304','bar'],
-     ['Sacchat','xu0302','hat'],['Saccvec','xu20D7','vec'],['Sacctilde','xu0303','tilde'],
-     ['Saccwidehat','u0302','wide hat'],['Saccoverline','xu0305','overline'],['Saccoverrightarrow','u20D7','o-arrow'],
-     ['Delta','u0394'],['to','u2192'],['mapsto','u21A6'],['circ','u2218'],
+  {name:"Calculus",cls:"",desc:"Differentials, operators and accents (accents wrap the next box).",
+   items:[
+     ['\\partial','\u2202'],['\\nabla','\u2207'],['\\infty','\u221E'],['d','d'],["\\prime","\u2032"],['\\hbar','\u210F'],['\\ell','\u2113'],
+     ['S:acc:\\dot','\u1E8B','dot'],['S:acc:\\ddot','\u1E8D','ddot'],['S:acc:\\bar','x\u0304','bar'],
+     ['S:acc:\\hat','x\u0302','hat'],['S:acc:\\vec','x\u20D7','vec'],['S:acc:\\tilde','x\u0303','tilde'],
+     ['S:acc:\\widehat','\u0302','wide hat'],['S:acc:\\overline','x\u0305','overline'],['S:acc:\\overrightarrow','\u20D7','o-arrow'],
+     ['\\Delta','\u0394'],['\\to','\u2192'],['\\mapsto','\u21A6'],['\\circ','\u2218'],
    ]},
-  {nameSets & Logic,cls,descSet theory, logic and number sets.,
-   items[
-     ['in','u2208'],['notin','u2209'],['subset','u2282'],['subseteq','u2286'],['supset','u2283'],['supseteq','u2287'],
-     ['cup','u222A'],['cap','u2229'],['setminus','u2216'],['emptyset','u2205'],['forall','u2200'],['exists','u2203'],
-     ['neg','u00AC'],['land','u2227'],['lor','u2228'],['implies','u27F9'],['iff','u27FA'],
-     ['mathbb{R}','u211D'],['mathbb{N}','u2115'],['mathbb{Z}','u2124'],['mathbb{Q}','u211A'],['mathbb{C}','u2102'],
+  {name:"Sets & Logic",cls:"",desc:"Set theory, logic and number sets.",
+   items:[
+     ['\\in','\u2208'],['\\notin','\u2209'],['\\subset','\u2282'],['\\subseteq','\u2286'],['\\supset','\u2283'],['\\supseteq','\u2287'],
+     ['\\cup','\u222A'],['\\cap','\u2229'],['\\setminus','\u2216'],['\\emptyset','\u2205'],['\\forall','\u2200'],['\\exists','\u2203'],
+     ['\\neg','\u00AC'],['\\land','\u2227'],['\\lor','\u2228'],['\\implies','\u27F9'],['\\iff','\u27FA'],
+     ['\\mathbb{R}','\u211D'],['\\mathbb{N}','\u2115'],['\\mathbb{Z}','\u2124'],['\\mathbb{Q}','\u211A'],['\\mathbb{C}','\u2102'],
    ]},
-  {nameArrows,cls,descArrows for mappings, limits and logic.,
-   items[
-     ['to','u2192'],['gets','u2190'],['leftrightarrow','u2194'],['Rightarrow','u21D2'],['Leftarrow','u21D0'],
-     ['Leftrightarrow','u21D4'],['uparrow','u2191'],['downarrow','u2193'],['mapsto','u21A6'],
-     ['longrightarrow','u27F6'],['hookrightarrow','u21AA'],['rightharpoonup','u21C0'],
+  {name:"Arrows",cls:"",desc:"Arrows for mappings, limits and logic.",
+   items:[
+     ['\\to','\u2192'],['\\gets','\u2190'],['\\leftrightarrow','\u2194'],['\\Rightarrow','\u21D2'],['\\Leftarrow','\u21D0'],
+     ['\\Leftrightarrow','\u21D4'],['\\uparrow','\u2191'],['\\downarrow','\u2193'],['\\mapsto','\u21A6'],
+     ['\\longrightarrow','\u27F6'],['\\hookrightarrow','\u21AA'],['\\rightharpoonup','\u21C0'],
    ]},
-  {nameMatrices,clsstructs,descMatrices and case brackets. Tap any cell to fill it.,
-   items[
-     ['Smat22()','(2u00D72)','round'],['Smat33()','(3u00D73)','round 3'],
-     ['Smat22[]','[2u00D72]','square'],['Smat22','2u00D72','det'],
-     ['Smat21()','(col)','column'],['Smat21{.','cases','cases'],
+  {name:"Matrices",cls:"structs",desc:"Matrices and case brackets. Tap any cell to fill it.",
+   items:[
+     ['S:mat:2:2:(:)','(2\u00D72)','round'],['S:mat:3:3:(:)','(3\u00D73)','round 3'],
+     ['S:mat:2:2:[:]','[2\u00D72]','square'],['S:mat:2:2:|:|','|2\u00D72|','det'],
+     ['S:mat:2:1:(:)','(col)','column'],['S:mat:2:1:\\{:.','cases','cases'],
    ]},
 ];
 
- ============================================================
+/* ============================================================
    LATEX GENERATION
-   Two modes
-   - editor mode every editable child-list becomes
-       htmlId{slot-N}{ content or boxed{phantom{x}} }
+   Two modes:
+   - editor mode: every editable child-list becomes
+       \htmlId{slot-N}{ <content or \boxed{\phantom{x}}> }
      so KaTeX renders clickable boxes.
-   - clean mode plain LaTeX for preview + copy.
-============================================================ 
+   - clean mode: plain LaTeX for preview + copy.
+============================================================ */
 function texList(list,editor){
   if(list.length===0) return '';
   return list.map(function(n){return texNode(n,editor);}).join('');
 }
- wrap an editable slot for the editor render
+// wrap an editable slot for the editor render
 function slot(list,editor,phantom){
   if(!editor) return texList(list,false);
   var id=slotId(list);
   var inner=texList(list,true);
   if(inner===''){
-    inner='boxed{phantom{'+(phantom'x')+'}}';
+    inner='\\boxed{\\phantom{'+(phantom||'x')+'}}';
   } else if(list===cursor){
-     active and non-empty append a thin caret so user sees where typing lands
-    inner=inner+'htmlClass{caret-mark}{rule[-0.1em]{0.5pt}{1em}}';
+    // active and non-empty: append a thin caret so user sees where typing lands
+    inner=inner+'\\htmlClass{caret-mark}{\\rule[-0.1em]{0.5pt}{1em}}';
   }
-  return 'htmlId{'+id+'}{'+inner+'}';
+  return '\\htmlId{'+id+'}{'+inner+'}';
 }
 function texNode(n,editor){
   switch(n.t){
-    case 'lit'return (n.v.length1&&^[a-zA-Z]+$.test(n.v.replace(g,'')))n.v+' 'n.v;
-    case 'frac'return 'frac{'+slot(n.num,editor)+'}{'+slot(n.den,editor)+'}';
-    case 'pow'return wrapBase(n.base,editor)+'^{'+slot(n.exp,editor)+'}';
-    case 'sub'return wrapBase(n.base,editor)+'_{'+slot(n.sub,editor)+'}';
-    case 'subsup'return wrapBase(n.base,editor)+'_{'+slot(n.sub,editor)+'}^{'+slot(n.exp,editor)+'}';
-    case 'root'return 'sqrt{'+slot(n.rad,editor)+'}';
-    case 'nroot'return 'sqrt['+slot(n.idx,editor,'n')+']{'+slot(n.rad,editor)+'}';
-    case 'bigop'{var s=n.op;s+='_{'+slot(n.lo,editor)+'}';s+='^{'+slot(n.hi,editor)+'}';return s+' ';}
-    case 'fn'return ''+n.name+'left('+slot(n.arg,editor)+'right)';
-    case 'acc'return n.cmd+'{'+slot(n.base,editor)+'}';
-    case 'mat'{
-      var body=n.rows.map(function(r){return r.map(function(c){return slot(c,editor);}).join(' & ');}).join('  ');
-      if(n.left==='{')return 'begin{cases}'+body+'end{cases}';
-      var lb=n.left==='.''.'n.left, rb=n.right==='.''.'n.right;
-      return 'left'+lb+'begin{matrix}'+body+'end{matrix}right'+rb;
+    case 'lit':return (n.v.length>1&&/^[a-zA-Z]+$/.test(n.v.replace(/\\/g,'')))?n.v+' ':n.v;
+    case 'frac':return '\\frac{'+slot(n.num,editor)+'}{'+slot(n.den,editor)+'}';
+    case 'pow':return wrapBase(n.base,editor)+'^{'+slot(n.exp,editor)+'}';
+    case 'sub':return wrapBase(n.base,editor)+'_{'+slot(n.sub,editor)+'}';
+    case 'subsup':return wrapBase(n.base,editor)+'_{'+slot(n.sub,editor)+'}^{'+slot(n.exp,editor)+'}';
+    case 'root':return '\\sqrt{'+slot(n.rad,editor)+'}';
+    case 'nroot':return '\\sqrt['+slot(n.idx,editor,'n')+']{'+slot(n.rad,editor)+'}';
+    case 'bigop':{var s=n.op;s+='_{'+slot(n.lo,editor)+'}';s+='^{'+slot(n.hi,editor)+'}';return s+' ';}
+    case 'fn':return '\\'+n.name+'\\left('+slot(n.arg,editor)+'\\right)';
+    case 'acc':return n.cmd+'{'+slot(n.base,editor)+'}';
+    case 'mat':{
+      var body=n.rows.map(function(r){return r.map(function(c){return slot(c,editor);}).join(' & ');}).join(' \\\\ ');
+      if(n.left==='\\{')return '\\begin{cases}'+body+'\\end{cases}';
+      var lb=n.left==='.'?'.':n.left, rb=n.right==='.'?'.':n.right;
+      return '\\left'+lb+'\\begin{matrix}'+body+'\\end{matrix}\\right'+rb;
     }
   }
   return '';
 }
- base of powsub if empty in editor, show a box; else group
+// base of pow/sub: if empty in editor, show a box; else group
 function wrapBase(list,editor){
   if(editor){
     return slot(list,true);
   }
   var tex=texList(list,false);
   if(tex==='')return '{ }';
-  return (list.length===1&&list[0].t==='lit'&&list[0].v.replace(g,'').length=1)tex'{'+tex+'}';
+  return (list.length===1&&list[0].t==='lit'&&list[0].v.replace(/\\/g,'').length<=1)?tex:'{'+tex+'}';
 }
 
- ============================================================
-   LATEX PARSER  (LaTeX string - editable model)
+/* ============================================================
+   LATEX PARSER  (LaTeX string -> editable model)
    Handles the subset our generator produces, so templates and
    saved formulas can be loaded back as editable boxes.
-============================================================ 
+============================================================ */
 function parseLatex(src){
   var i=0;
   function peek(){return src[i];}
-  function eatWS(){while(isrc.length&&s.test(src[i]))i++;}
-   read a {...} group or a single token, return a list of nodes
+  function eatWS(){while(i<src.length&&/\s/.test(src[i]))i++;}
+  // read a {...} group or a single token, return a list of nodes
   function readGroup(){
     eatWS();
     if(src[i]==='{'){i++;var list=parseSeq('}');i++;return list;}
-     single token
+    // single token
     return parseSingle();
   }
   function parseSingle(){
     eatWS();
     var n=parseAtom();
-    return n[n][];
+    return n?[n]:[];
   }
-   parse a sequence until closing char (} or end)
+  // parse a sequence until closing char (} or end)
   function parseSeq(close){
     var list=[];
-    while(isrc.length){
+    while(i<src.length){
       eatWS();
       if(close&&src[i]===close)break;
-      if(src[i]==='&'src.substr(i,2)==='')break;  matrix separators handled by caller
+      if(src[i]==='&'||src.substr(i,2)==='\\\\')break; // matrix separators handled by caller
       var atom=parseAtom();
       if(!atom)break;
-       postfix ^ and _
+      // postfix ^ and _
       atom=applyScripts(atom,list);
       if(atom._merge){ list.push.apply(list,atom.nodes); }
       else list.push(atom);
@@ -430,16 +469,16 @@ function parseLatex(src){
     return list;
   }
   function applyScripts(atom,list){
-     handle x^{}_{} attaching to previous atom
-    while(src[i]==='^'src[i]==='_'){
+    // handle x^{}_{} attaching to previous atom
+    while(src[i]==='^'||src[i]==='_'){
       var isSup=src[i]==='^';i++;
       var grp=readGroup();
       if(isSup){
-        if(atom.t==='sub'){var ss={iduid++,t'subsup',baseatom.base,subatom.sub,expgrp};atom=ss;}
-        else atom={iduid++,t'pow',base[atom],expgrp};
+        if(atom.t==='sub'){var ss={id:uid++,t:'subsup',base:atom.base,sub:atom.sub,exp:grp};atom=ss;}
+        else atom={id:uid++,t:'pow',base:[atom],exp:grp};
       }else{
-        if(atom.t==='pow'){var ss2={iduid++,t'subsup',baseatom.base,subgrp,expatom.exp};atom=ss2;}
-        else atom={iduid++,t'sub',base[atom],subgrp};
+        if(atom.t==='pow'){var ss2={id:uid++,t:'subsup',base:atom.base,sub:grp,exp:atom.exp};atom=ss2;}
+        else atom={id:uid++,t:'sub',base:[atom],sub:grp};
       }
     }
     return atom;
@@ -448,60 +487,60 @@ function parseLatex(src){
     eatWS();
     var c=src[i];
     if(c===undefined)return null;
-    if(c===''){
+    if(c==='\\'){
       return parseCommand();
     }
-    if(c==='{'){var g=readGroup();return {_mergetrue,nodesg};}
-    if(c==='^'c==='_'){
-       script with no base - empty base
+    if(c==='{'){var g=readGroup();return {_merge:true,nodes:g};}
+    if(c==='^'||c==='_'){
+      // script with no base -> empty base
       return applyScripts(mk.lit(''),[]);
     }
-     plain char
+    // plain char
     i++;
     return mk.lit(c);
   }
   function readCmdName(){
-     src[i]===''
+    // src[i]==='\\'
     i++;
-    if([a-zA-Z].test(src[i])){
-      var s='';while(isrc.length&&[a-zA-Z].test(src[i])){s+=src[i++];}
+    if(/[a-zA-Z]/.test(src[i])){
+      var s='';while(i<src.length&&/[a-zA-Z]/.test(src[i])){s+=src[i++];}
       return s;
     }
-     single non-letter command like , {  
+    // single non-letter command like \, \{ \\ 
     var ch=src[i++];return ch;
   }
   function parseCommand(){
     var save=i;
     var name=readCmdName();
-    if(name==='frac'){var num=readGroup();var den=readGroup();return {iduid++,t'frac',numnum,denden};}
+    if(name==='frac'){var num=readGroup();var den=readGroup();return {id:uid++,t:'frac',num:num,den:den};}
     if(name==='sqrt'){
       eatWS();
-      if(src[i]==='['){i++;var idx=parseSeq(']');i++;var rad=readGroup();return {iduid++,t'nroot',idxidx,radrad};}
-      var rad2=readGroup();return {iduid++,t'root',radrad2};
+      if(src[i]==='['){i++;var idx=parseSeq(']');i++;var rad=readGroup();return {id:uid++,t:'nroot',idx:idx,rad:rad};}
+      var rad2=readGroup();return {id:uid++,t:'root',rad:rad2};
     }
-    if(name==='sum'name==='prod'name==='int'name==='oint'name==='iint'name==='iiint'name==='bigcup'name==='bigcap'name==='lim'){
-      var op=''+name;var lo=[],hi=[];
-       read _{} and ^{}
+    if(name==='sum'||name==='prod'||name==='int'||name==='oint'||name==='iint'||name==='iiint'||name==='bigcup'||name==='bigcap'||name==='lim'){
+      var op='\\'+name;var lo=[],hi=[];
+      // read _{} and ^{}
       eatWS();
-      while(src[i]==='_'src[i]==='^'){var isSub=src[i]==='_';i++;var g=readGroup();if(isSub)lo=g;else hi=g;eatWS();}
-      return {iduid++,t'bigop',opop,lolo,hihi};
+      while(src[i]==='_'||src[i]==='^'){var isSub=src[i]==='_';i++;var g=readGroup();if(isSub)lo=g;else hi=g;eatWS();}
+      return {id:uid++,t:'bigop',op:op,lo:lo,hi:hi};
     }
     var fns=['sin','cos','tan','csc','sec','cot','arcsin','arccos','arctan','sinh','cosh','tanh','log','ln','exp','det','max','min'];
-    if(fns.indexOf(name)=0){ return mk.lit(''+name); }
-    var accs={'dot'1,'ddot'1,'bar'1,'hat'1,'vec'1,'tilde'1};
-    if(accs[name]){var b=readGroup();return {iduid++,t'acc',cmd''+name,baseb};}
-    if(name==='left'name==='right'){
-       skip the delimiter char
-      i++;  delimiter
-      return {_mergetrue,nodes[]};
+    if(fns.indexOf(name)>=0){ return mk.lit('\\'+name); }
+    var accs={'dot':1,'ddot':1,'bar':1,'hat':1,'vec':1,'tilde':1};
+    if(accs[name]){var b=readGroup();return {id:uid++,t:'acc',cmd:'\\'+name,base:b};}
+    if(name==='left'||name==='right'){
+      // skip the delimiter char
+      i++; // delimiter
+      return {_merge:true,nodes:[]};
     }
-    if(name==='begin'name==='end'){
-       skip {envname}
+    if(name==='begin'||name==='end'){
+      // skip {envname}
       readGroup();
-      return {_mergetrue,nodes[]};
+      return {_merge:true,nodes:[]};
     }
-     greek  symbols  other commands - literal token storing the command
-    return mk.lit(''+name);
+    // greek / symbols / other commands -> literal token storing the command
+    return mk.lit('\\'+name);
   }
   var result=parseSeq(null);
   return result;
@@ -512,12 +551,12 @@ function loadTemplate(tex){
   try{
     var model=parseLatex(tex);
     formula=model;cursor=formula;draw();
-  }catch(e){  if parse fails, leave as-is  }
+  }catch(e){ /* if parse fails, leave as-is */ }
 }
 
- ============================================================
+/* ============================================================
    ACTIONS
-============================================================ 
+============================================================ */
 function setCursor(list){cursor=list;draw();}
 function insertNode(node){
   snapshot();
@@ -536,24 +575,24 @@ function insertNode(node){
 }
 function deleteNode(node){snapshot();removeFrom(formula,node);if(!listExists(formula,cursor))cursor=formula;draw();}
 function removeFrom(list,node){
-  var i=list.indexOf(node);if(i-1){list.splice(i,1);return true;}
-  for(var x=0;xlist.length;x++){var n=list[x];
-    if(n.t==='mat'){for(var r=0;rn.rows.length;r++)for(var c=0;cn.rows[r].length;c++)if(removeFrom(n.rows[r][c],node))return true;}
-    for(var k=0;kCHILD_KEYS.length;k++){var key=CHILD_KEYS[k];if(n[key]&&n[key].push&&removeFrom(n[key],node))return true;}
+  var i=list.indexOf(node);if(i>-1){list.splice(i,1);return true;}
+  for(var x=0;x<list.length;x++){var n=list[x];
+    if(n.t==='mat'){for(var r=0;r<n.rows.length;r++)for(var c=0;c<n.rows[r].length;c++)if(removeFrom(n.rows[r][c],node))return true;}
+    for(var k=0;k<CHILD_KEYS.length;k++){var key=CHILD_KEYS[k];if(n[key]&&n[key].push&&removeFrom(n[key],node))return true;}
   }
   return false;
 }
 function listExists(list,target){
   if(list===target)return true;
-  for(var x=0;xlist.length;x++){var n=list[x];
-    if(n.t==='mat'){for(var r=0;rn.rows.length;r++)for(var c=0;cn.rows[r].length;c++)if(listExists(n.rows[r][c],target))return true;}
-    for(var k=0;kCHILD_KEYS.length;k++){var key=CHILD_KEYS[k];if(n[key]&&n[key].push&&listExists(n[key],target))return true;}
+  for(var x=0;x<list.length;x++){var n=list[x];
+    if(n.t==='mat'){for(var r=0;r<n.rows.length;r++)for(var c=0;c<n.rows[r].length;c++)if(listExists(n.rows[r][c],target))return true;}
+    for(var k=0;k<CHILD_KEYS.length;k++){var key=CHILD_KEYS[k];if(n[key]&&n[key].push&&listExists(n[key],target))return true;}
   }
   return false;
 }
 function onKey(value){
-  if(value.indexOf('S')===0){
-    var p=value.split('');
+  if(value.indexOf('S:')===0){
+    var p=value.split(':');
     if(p[1]==='frac')return insertNode(mk.frac());
     if(p[1]==='pow')return insertNode(mk.pow());
     if(p[1]==='sub')return insertNode(mk.sub());
@@ -569,93 +608,93 @@ function onKey(value){
   insertNode(mk.lit(value));
 }
 
- ============================================================
+/* ============================================================
    DRAW
-============================================================ 
+============================================================ */
 function draw(){
   var editor=document.getElementById('editor');
   var stage=document.getElementById('stage');
-  var hasContent=formula.length0;
+  var hasContent=formula.length>0;
 
-   ----- editor render (with clickable slots) -----
+  // ----- editor render (with clickable slots) -----
   freshSlots();
-   wrap whole formula as the root slot so empty formula is clickable too
+  // wrap whole formula as the root slot so empty formula is clickable too
   var rootInner=texList(formula,true);
   var rootId=slotId(formula);
   var editorTex;
   if(!hasContent){
-    editorTex='htmlId{'+rootId+'}{boxed{phantom{x}}}';
+    editorTex='\\htmlId{'+rootId+'}{\\boxed{\\phantom{x}}}';
   } else {
     var rootShown=rootInner;
-    if(formula===cursor){ rootShown=rootInner+'htmlClass{caret-mark}{rule[-0.1em]{0.5pt}{1em}}'; }
-    editorTex='htmlId{'+rootId+'}{'+rootShown+'}';
+    if(formula===cursor){ rootShown=rootInner+'\\htmlClass{caret-mark}{\\rule[-0.1em]{0.5pt}{1em}}'; }
+    editorTex='\\htmlId{'+rootId+'}{'+rootShown+'}';
   }
   try{
     editor.innerHTML='';
-    katex.render(editorTex,editor,{displayModetrue,throwOnErrorfalse,trusttrue,strictfalse});
+    katex.render(editorTex,editor,{displayMode:true,throwOnError:false,trust:true,strict:false});
     wireSlots(editor);
   }catch(e){
-    editor.innerHTML='span class=emptyu2026span';
+    editor.innerHTML='<span class="empty">\u2026</span>';
   }
 
-   ----- target note -----
-  document.getElementById('targetNote').innerHTML='Now filling b'+(cursor===formula'the whole formula''the highlighted box')+'b';
+  // ----- target note -----
+  document.getElementById('targetNote').innerHTML='Now filling: <b>'+(cursor===formula?'the whole formula':'the highlighted box')+'</b>';
   var ub=document.getElementById('undoBtn'),rb=document.getElementById('redoBtn');
   if(ub)ub.disabled=(undoStack.length===0);
   if(rb)rb.disabled=(redoStack.length===0);
 
-   ----- clean preview + code -----
+  // ----- clean preview + code -----
   var tex=texList(formula,false);
-  document.getElementById('code').textContent=tex'u2014';
-  if(!tex){stage.innerHTML='span class=emptyYour formula appears herespan';return;}
-  try{stage.innerHTML='';katex.render(tex,stage,{displayModetrue,throwOnErrorfalse});}
-  catch(e){stage.innerHTML='span class=emptyu2026span';}
+  document.getElementById('code').textContent=tex||'\u2014';
+  if(!tex){stage.innerHTML='<span class="empty">Your formula appears here</span>';return;}
+  try{stage.innerHTML='';katex.render(tex,stage,{displayMode:true,throwOnError:false});}
+  catch(e){stage.innerHTML='<span class="empty">\u2026</span>';}
 }
 
- attach click + state classes to each rendered slot
+// attach click + state classes to each rendered slot
 function wireSlots(root){
   Object.keys(slotMap).forEach(function(id){
     var el=root.querySelector('#'+CSS.escape(id));
     if(!el)return;
     var list=slotMap[id];
     var empty=(list.length===0);
-    el.classList.add(empty'sl-empty''sl-filled');
+    el.classList.add(empty?'sl-empty':'sl-filled');
     if(list===cursor)el.classList.add('sl-active');
     el.addEventListener('click',function(e){e.stopPropagation();setCursor(list);});
   });
 }
 
- ============================================================
+/* ============================================================
    PALETTE UI
-============================================================ 
+============================================================ */
 var activeTab=CATS[1].name;
 var TEMPLATES=[
-  ['Quadratic',  'x = frac{-b pm sqrt{b^2 - 4ac}}{2a}'],
-  ['Taylor',     'f(x) = sum_{n=0}^{infty} frac{f^{(n)}(a)}{n!}(x-a)^n'],
-  ['Maclaurin',  'f(x) = sum_{n=0}^{infty} frac{f^{(n)}(0)}{n!}x^n'],
-  ['Euler',      'e^{itheta} = costheta + isintheta'],
-  ['Euler id.',  'e^{ipi} + 1 = 0'],
-  ['Derivative', f'(x) = lim_{h to 0} frac{f(x+h)-f(x)}{h}],
-  ['By parts',   'int u , dv = uv - int v , du'],
-  ['Gaussian',   'int_{-infty}^{infty} e^{-x^2} , dx = sqrt{pi}'],
-  ['Fourier',    'hat{f}(xi) = int_{-infty}^{infty} f(x) e^{-2pi i x xi} , dx'],
-  ['Basel',      'sum_{n=1}^{infty} frac{1}{n^2} = frac{pi^2}{6}'],
-  ['Binomial',   '(x+y)^n = sum_{k=0}^{n} binom{n}{k} x^{n-k} y^k'],
-  ['Det 2x2',    'det A = begin{vmatrix} a & b  c & d end{vmatrix} = ad - bc'],
-  ['Dot prod',   'vec{a} cdot vec{b} = sum_{i=1}^{n} a_i b_i'],
-  ['Gradient',   'nabla f = frac{partial f}{partial x}vec{i} + frac{partial f}{partial y}vec{j} + frac{partial f}{partial z}vec{k}'],
-  ['Expected',   'E[X] = sum_{i} x_i p_i'],
-  ['Variance',   'mathrm{Var}(X) = E[X^2] - (E[X])^2'],
-  ['Normal',     'f(x) = frac{1}{sigmasqrt{2pi}} e^{-frac{(x-mu)^2}{2sigma^2}}'],
-  ['Limit',      'lim_{x to a} f(x) = L'],
-  ['Newton 2nd', 'vec{F} = mvec{a}'],
-  ['Wave eq.',   'frac{partial^2 u}{partial t^2} = c^2 nabla^2 u'],
-  ['Maxwell',    'nabla times vec{E} = -frac{partial vec{B}}{partial t}'],
+  ['Quadratic',  'x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}'],
+  ['Taylor',     'f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}(x-a)^n'],
+  ['Maclaurin',  'f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(0)}{n!}x^n'],
+  ['Euler',      'e^{i\\theta} = \\cos\\theta + i\\sin\\theta'],
+  ['Euler id.',  'e^{i\\pi} + 1 = 0'],
+  ['Derivative', "f'(x) = \\lim_{h \\to 0} \\frac{f(x+h)-f(x)}{h}"],
+  ['By parts',   '\\int u \\, dv = uv - \\int v \\, du'],
+  ['Gaussian',   '\\int_{-\\infty}^{\\infty} e^{-x^2} \\, dx = \\sqrt{\\pi}'],
+  ['Fourier',    '\\hat{f}(\\xi) = \\int_{-\\infty}^{\\infty} f(x) e^{-2\\pi i x \\xi} \\, dx'],
+  ['Basel',      '\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{\\pi^2}{6}'],
+  ['Binomial',   '(x+y)^n = \\sum_{k=0}^{n} \\binom{n}{k} x^{n-k} y^k'],
+  ['Det 2x2',    '\\det A = \\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc'],
+  ['Dot prod',   '\\vec{a} \\cdot \\vec{b} = \\sum_{i=1}^{n} a_i b_i'],
+  ['Gradient',   '\\nabla f = \\frac{\\partial f}{\\partial x}\\vec{i} + \\frac{\\partial f}{\\partial y}\\vec{j} + \\frac{\\partial f}{\\partial z}\\vec{k}'],
+  ['Expected',   'E[X] = \\sum_{i} x_i p_i'],
+  ['Variance',   '\\mathrm{Var}(X) = E[X^2] - (E[X])^2'],
+  ['Normal',     'f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}'],
+  ['Limit',      '\\lim_{x \\to a} f(x) = L'],
+  ['Newton 2nd', '\\vec{F} = m\\vec{a}'],
+  ['Wave eq.',   '\\frac{\\partial^2 u}{\\partial t^2} = c^2 \\nabla^2 u'],
+  ['Maxwell',    '\\nabla \\times \\vec{E} = -\\frac{\\partial \\vec{B}}{\\partial t}'],
   ['Pythagoras', 'a^2 + b^2 = c^2'],
 ];
 function buildTemplates(){
   var bar=document.getElementById('tmplBar');bar.innerHTML='';
-  var lab=document.createElement('span');lab.className='tmpl-label';lab.textContent='Templates u2014 tap to load (then edit any box)';
+  var lab=document.createElement('span');lab.className='tmpl-label';lab.textContent='Templates \u2014 tap to load (then edit any box)';
   bar.appendChild(lab);
   TEMPLATES.forEach(function(t){
     var chip=document.createElement('button');chip.className='tmpl-chip';chip.textContent=t[0];chip.title=t[1];
@@ -667,21 +706,21 @@ function buildTabs(){
   var tabs=document.getElementById('tabs');tabs.innerHTML='';
   CATS.forEach(function(c){
     var b=document.createElement('button');
-    b.className='tab'+(c.name===activeTab' active''');
+    b.className='tab'+(c.name===activeTab?' active':'');
     b.textContent=c.name;
     b.onclick=function(){activeTab=c.name;buildTabs();buildKeys();};
     tabs.appendChild(b);
   });
 }
 function buildKeys(){
-  var cat=null;for(var i=0;iCATS.length;i++)if(CATS[i].name===activeTab)cat=CATS[i];
+  var cat=null;for(var i=0;i<CATS.length;i++)if(CATS[i].name===activeTab)cat=CATS[i];
   document.getElementById('catDesc').textContent=cat.desc;
   var keys=document.getElementById('keys');
-  keys.className='keys'+(cat.cls' '+cat.cls'');keys.innerHTML='';
+  keys.className='keys'+(cat.cls?' '+cat.cls:'');keys.innerHTML='';
   cat.items.forEach(function(item){
-    var value=item[0],glyph=item[1]item[0],lbl=item[2];
+    var value=item[0],glyph=item[1]||item[0],lbl=item[2];
     var k=document.createElement('button');
-    k.className='key'+(value.indexOf('S')===0' struct''');
+    k.className='key'+(value.indexOf('S:')===0?' struct':'');
     var g=document.createElement('span');g.textContent=glyph;k.appendChild(g);
     if(lbl){var l=document.createElement('span');l.className='lbl';l.textContent=lbl;k.appendChild(l);}
     k.onclick=function(){onKey(value);};
@@ -689,46 +728,46 @@ function buildKeys(){
   });
 }
 
- ============================================================
+/* ============================================================
    KEYBOARD
-============================================================ 
-var TYPEABLE=^[a-zA-Z0-9+-=().,!]$;
- collect editable slots in visual reading order a slot appears, THEN its
- children are walked, so moving right exits a structure into what follows it.
+============================================================ */
+var TYPEABLE=/^[a-zA-Z0-9+\-=().,<>/*!|]$/;
+// collect editable slots in visual reading order: a slot appears, THEN its
+// children are walked, so moving right exits a structure into what follows it.
 function collectSlots(list,acc){
   acc.push(list);
-  for(var x=0;xlist.length;x++){var n=list[x];
-    if(n.t==='mat'){for(var r=0;rn.rows.length;r++)for(var c=0;cn.rows[r].length;c++)collectSlots(n.rows[r][c],acc);continue;}
-    for(var k=0;kCHILD_KEYS.length;k++){var key=CHILD_KEYS[k];if(n[key]&&n[key].push)collectSlots(n[key],acc);}
+  for(var x=0;x<list.length;x++){var n=list[x];
+    if(n.t==='mat'){for(var r=0;r<n.rows.length;r++)for(var c=0;c<n.rows[r].length;c++)collectSlots(n.rows[r][c],acc);continue;}
+    for(var k=0;k<CHILD_KEYS.length;k++){var key=CHILD_KEYS[k];if(n[key]&&n[key].push)collectSlots(n[key],acc);}
   }
   return acc;
 }
 function moveCursor(d){
   var s=collectSlots(formula,[]);
   var i=s.indexOf(cursor);if(i===-1)i=0;
-   wrap around so you can always reach every box
+  // wrap around so you can always reach every box
   i=(i+d+s.length)%s.length;
   cursor=s[i];draw();
 }
-function backspace(){if(cursor.length0){snapshot();cursor.pop();draw();return;}var p=findParent(formula,cursor);if(p)deleteNode(p);}
+function backspace(){if(cursor.length>0){snapshot();cursor.pop();draw();return;}var p=findParent(formula,cursor);if(p)deleteNode(p);}
 function findParent(list,target){
-  for(var x=0;xlist.length;x++){var n=list[x];
-    if(n.t==='mat'){for(var r=0;rn.rows.length;r++)for(var c=0;cn.rows[r].length;c++){if(n.rows[r][c]===target)return n;var d0=findParent(n.rows[r][c],target);if(d0)return d0;}}
-    for(var k=0;kCHILD_KEYS.length;k++){var key=CHILD_KEYS[k];if(n[key]===target)return n;if(n[key]&&n[key].push){var d=findParent(n[key],target);if(d)return d;}}
+  for(var x=0;x<list.length;x++){var n=list[x];
+    if(n.t==='mat'){for(var r=0;r<n.rows.length;r++)for(var c=0;c<n.rows[r].length;c++){if(n.rows[r][c]===target)return n;var d0=findParent(n.rows[r][c],target);if(d0)return d0;}}
+    for(var k=0;k<CHILD_KEYS.length;k++){var key=CHILD_KEYS[k];if(n[key]===target)return n;if(n[key]&&n[key].push){var d=findParent(n[key],target);if(d)return d;}}
   }
   return null;
 }
 document.addEventListener('keydown',function(e){
-   undo  redo
-  if((e.metaKeye.ctrlKey)&&(e.key==='z'e.key==='Z')){
+  // undo / redo
+  if((e.metaKey||e.ctrlKey)&&(e.key==='z'||e.key==='Z')){
     e.preventDefault();
     if(e.shiftKey)redo();else undo();
     return;
   }
-  if((e.metaKeye.ctrlKey)&&(e.key==='y'e.key==='Y')){e.preventDefault();redo();return;}
-  if(e.metaKeye.ctrlKeye.altKey)return;
-  if(e.key==='Backspace'e.key==='Delete'){e.preventDefault();backspace();return;}
-  if(e.key==='Tab'){e.preventDefault();moveCursor(e.shiftKey-11);return;}
+  if((e.metaKey||e.ctrlKey)&&(e.key==='y'||e.key==='Y')){e.preventDefault();redo();return;}
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();backspace();return;}
+  if(e.key==='Tab'){e.preventDefault();moveCursor(e.shiftKey?-1:1);return;}
   if(e.key==='ArrowLeft'){e.preventDefault();moveCursor(-1);return;}
   if(e.key==='ArrowRight'){e.preventDefault();moveCursor(1);return;}
   if(e.key&&e.key.length===1&&TYPEABLE.test(e.key)){e.preventDefault();insertNode(mk.lit(e.key));}
@@ -745,14 +784,14 @@ document.getElementById('copyBtn').onclick=function(){
   });
 };
 
- ============================================================
-   EXPORT SVG  PNG  MathML  (via MathJax, on demand)
-============================================================ 
+/* ============================================================
+   EXPORT: SVG / PNG / MathML  (via MathJax, on demand)
+============================================================ */
 function currentTex(){return texList(formula,false);}
 
 function mjReady(cb){
   if(window.MathJax&&window.MathJax.tex2svgPromise){cb();return;}
-   wait for MathJax startup
+  // wait for MathJax startup
   var t=setInterval(function(){
     if(window.MathJax&&window.MathJax.tex2svgPromise){clearInterval(t);cb();}
   },120);
@@ -761,16 +800,16 @@ function mjReady(cb){
 function getSVGString(cb){
   var tex=currentTex();if(!tex)return;
   mjReady(function(){
-    window.MathJax.tex2svgPromise(tex,{displaytrue}).then(function(node){
+    window.MathJax.tex2svgPromise(tex,{display:true}).then(function(node){
       var svg=node.querySelector('svg');
-      svg.setAttribute('xmlns','httpwww.w3.org2000svg');
+      svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
       var s=new XMLSerializer().serializeToString(svg);
-       inline minimal style so the standalone file renders identically
-      var styleBlock='stylesvg{fillcurrentColor;strokecurrentColor}[data-frame],[data-line]{stroke-width70px;fillnone}use[data-c]{stroke-width3px}style';
-      if(defs.test(s)){ s=s.replace('defs','defs'+styleBlock); }
-      else { s=s.replace(^(svg[^]),'$1defs'+styleBlock+'defs'); }
-      s=s.replace(currentColorg,'black');
-      s='xml version=1.0 encoding=UTF-8 standalone=non'+s;
+      // inline minimal style so the standalone file renders identically
+      var styleBlock='<style>svg{fill:currentColor;stroke:currentColor}[data-frame],[data-line]{stroke-width:70px;fill:none}use[data-c]{stroke-width:3px}</style>';
+      if(/<defs>/.test(s)){ s=s.replace('<defs>','<defs>'+styleBlock); }
+      else { s=s.replace(/^(<svg[^>]*>)/,'$1<defs>'+styleBlock+'</defs>'); }
+      s=s.replace(/"currentColor"/g,'"black"');
+      s='<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n'+s;
       cb(s,svg);
     });
   });
@@ -784,27 +823,27 @@ function download(filename,blob){
 }
 
 document.getElementById('svgBtn').onclick=function(){
-  var b=this;b.textContent='u2026';
+  var b=this;b.textContent='\u2026';
   getSVGString(function(s){
-    download('formula.svg',new Blob([s],{type'imagesvg+xml'}));
+    download('formula.svg',new Blob([s],{type:'image/svg+xml'}));
     b.textContent='SVG';
   });
 };
 
 document.getElementById('pngBtn').onclick=function(){
-  var b=this;b.textContent='u2026';
+  var b=this;b.textContent='\u2026';
   getSVGString(function(s,svg){
-     determine pixel size from the SVG's ex dimensions (1ex ~ 8px) with a crisp scale
-    var wEx=parseFloat(svg.getAttribute('width'))20;
-    var hEx=parseFloat(svg.getAttribute('height'))8;
-    var scale=4;  supersample for sharpness
-    var pxW=Math.max(48,Math.round(wEx11scale));
-    var pxH=Math.max(28,Math.round(hEx11scale));
-     give the SVG an explicit pixel size so the image rasterizes predictably
-    var sized=s.replace(svg([^])swidth=[^], 'svg$1 width='+pxW+'')
-               .replace(svg([^])sheight=[^], 'svg$1 height='+pxH+'');
-     use a base64 data URL (not blob) so the canvas is not tainted
-    var dataUrl='dataimagesvg+xml;base64,'+btoa(unescape(encodeURIComponent(sized)));
+    // determine pixel size from the SVG's ex dimensions (1ex ~ 8px) with a crisp scale
+    var wEx=parseFloat(svg.getAttribute('width'))||20;
+    var hEx=parseFloat(svg.getAttribute('height'))||8;
+    var scale=4; // supersample for sharpness
+    var pxW=Math.max(48,Math.round(wEx*11*scale));
+    var pxH=Math.max(28,Math.round(hEx*11*scale));
+    // give the SVG an explicit pixel size so the image rasterizes predictably
+    var sized=s.replace(/<svg([^>]*?)\swidth="[^"]*"/, '<svg$1 width="'+pxW+'"')
+               .replace(/<svg([^>]*?)\sheight="[^"]*"/, '<svg$1 height="'+pxH+'"');
+    // use a base64 data URL (not blob:) so the canvas is not tainted
+    var dataUrl='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(sized)));
     var img=new Image();
     img.onload=function(){
       var canvas=document.createElement('canvas');
@@ -816,7 +855,7 @@ document.getElementById('pngBtn').onclick=function(){
         canvas.toBlob(function(pngBlob){
           if(pngBlob){download('formula.png',pngBlob);}
           b.textContent='PNG';
-        },'imagepng');
+        },'image/png');
       }catch(err){b.textContent='PNG';}
     };
     img.onerror=function(){b.textContent='PNG';};
@@ -826,11 +865,11 @@ document.getElementById('pngBtn').onclick=function(){
 
 document.getElementById('mmlBtn').onclick=function(){
   var tex=currentTex();if(!tex)return;
-  var b=this;b.textContent='u2026';
+  var b=this;b.textContent='\u2026';
   mjReady(function(){
     try{
-      var out=window.MathJax.tex2mml(tex,{displaytrue});
-      download('formula.mathml',new Blob([out],{type'applicationmathml+xml'}));
+      var out=window.MathJax.tex2mml(tex,{display:true});
+      download('formula.mathml',new Blob([out],{type:'application/mathml+xml'}));
     }catch(e){
       navigator.clipboard.writeText(tex);
     }
@@ -838,10 +877,10 @@ document.getElementById('mmlBtn').onclick=function(){
   });
 };
 
- ============================================================
+/* ============================================================
    HISTORY (session only — localStorage unavailable here;
    becomes persistent once hosted on the web)
-============================================================ 
+============================================================ */
 var savedList=[];
 function renderHistory(){
   var card=document.getElementById('historyCard');
@@ -851,8 +890,8 @@ function renderHistory(){
   savedList.forEach(function(tex,idx){
     var item=document.createElement('div');item.className='hist-item';
     var math=document.createElement('div');math.className='hist-math';
-    try{katex.render(tex,math,{throwOnErrorfalse});}catch(e){math.textContent=tex;}
-    var del=document.createElement('span');del.className='hist-del';del.textContent='u2715';
+    try{katex.render(tex,math,{throwOnError:false});}catch(e){math.textContent=tex;}
+    var del=document.createElement('span');del.className='hist-del';del.textContent='\u2715';
     del.onclick=function(e){e.stopPropagation();savedList.splice(idx,1);renderHistory();};
     item.appendChild(del);item.appendChild(math);
     item.onclick=function(){loadFromTex(tex);};
@@ -861,23 +900,23 @@ function renderHistory(){
 }
 document.getElementById('saveBtn').onclick=function(){
   var tex=currentTex();if(!tex)return;
-  if(savedList.indexOf(tex)===-1){savedList.unshift(tex);if(savedList.length20)savedList.pop();renderHistory();}
+  if(savedList.indexOf(tex)===-1){savedList.unshift(tex);if(savedList.length>20)savedList.pop();renderHistory();}
   var b=this;var old=b.innerHTML;b.innerHTML='Saved';setTimeout(function(){b.innerHTML=old;},1200);
 };
 document.getElementById('clearHistBtn').onclick=function(){savedList=[];renderHistory();};
 
- Re-import a saved formula back into the editable model by parsing 
- Parsing arbitrary LaTeX is hard; instead we re-load it as a single literal-free
- re-render is not trivial. For now, clicking a saved item copies its LaTeX.
+// Re-import a saved formula back into the editable model by parsing? 
+// Parsing arbitrary LaTeX is hard; instead we re-load it as a single literal-free
+// re-render is not trivial. For now, clicking a saved item copies its LaTeX.
 function loadFromTex(tex){
   navigator.clipboard.writeText(tex).then(function(){
     var note=document.getElementById('targetNote');
-    var prev=note.innerHTML;note.innerHTML='Copied that saved formulau2019s LaTeX to clipboard.';
+    var prev=note.innerHTML;note.innerHTML='Copied that saved formula\u2019s LaTeX to clipboard.';
     setTimeout(function(){draw();},1500);
   });
 }
 
 buildTemplates();buildTabs();buildKeys();draw();
-script
-body
-html
+</script>
+</body>
+</html>
